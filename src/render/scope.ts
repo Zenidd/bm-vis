@@ -18,7 +18,7 @@ export class ScopeRenderer {
       throw new Error('Canvas 2D context unavailable')
     }
     this.ctx = ctx
-    this.buffer = new Float32Array(new ArrayBuffer(4096 * 4))
+    this.buffer = new Float32Array(4096)
   }
 
   setTheme(theme: ScopeTheme): void {
