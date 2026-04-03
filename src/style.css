@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #06060a;
+  --panel: #0c0e14;
+  --border: #1e2430;
+  --text: #c8d0dc;
+  --muted: #6a7380;
+  --accent-analog: #39ff14;
+  --accent-digital: #00ffdc;
+  --btn-radius: 6px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-x: env(safe-area-inset-left, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Share Tech Mono', ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: calc(12px + var(--safe-top)) calc(12px + var(--safe-x)) calc(12px + var(--safe-bottom));
+}
+
+#app {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.app-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom));
+}
+
+.top-bar {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #10131c 0%, #0a0c12 100%);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  font-size: 1.75rem;
+  color: var(--accent-analog);
+  text-shadow: 0 0 12px rgba(57, 255, 20, 0.45);
+  line-height: 1;
+}
+
+body[data-theme='digital'] .brand-mark {
+  color: var(--accent-digital);
+  text-shadow: 0 0 12px rgba(0, 255, 220, 0.35);
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border-radius: var(--btn-radius);
+  border: 1px solid var(--border);
+  background: #12161f;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: #3a4558;
+  background: #161b26;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  border-color: rgba(57, 255, 20, 0.45);
+  color: var(--accent-analog);
+}
+
+body[data-theme='digital'] .btn-primary {
+  border-color: rgba(0, 255, 220, 0.45);
+  color: var(--accent-digital);
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--btn-radius);
+  overflow: hidden;
+}
+
+.seg-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  background: #0e1118;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: #1a2230;
+  color: var(--text);
+}
+
+body[data-theme='analog'] .seg-btn[data-theme='analog'].active {
+  color: var(--accent-analog);
+  box-shadow: inset 0 0 0 1px rgba(57, 255, 20, 0.25);
+}
+
+body[data-theme='digital'] .seg-btn[data-theme='digital'].active {
+  color: var(--accent-digital);
+  box-shadow: inset 0 0 0 1px rgba(0, 255, 220, 0.25);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.field-label {
+  min-width: 2.5rem;
+}
+
+.field input[type='range'] {
+  width: min(160px, 35vw);
+  accent-color: var(--accent-analog);
+}
+
+body[data-theme='digital'] .field input[type='range'] {
+  accent-color: var(--accent-digital);
+}
+
+.field-check {
+  gap: 6px;
+}
+
+.field-check.is-disabled {
+  opacity: 0.45;
+}
+
+.field-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent-analog);
+}
+
+.status {
+  min-height: 1.25rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.scope-shell {
+  flex: 1;
+  min-height: 240px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #020203;
+  padding: 10px;
+  display: flex;
+}
+
+.scope-shell:fullscreen {
+  padding: calc(12px + var(--safe-top)) calc(12px + var(--safe-x)) calc(12px + var(--safe-bottom));
+  border-radius: 0;
+  border: none;
+  background: #000;
+}
+
+.crt-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.scope-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+}
+
+.scope-shell:fullscreen .crt-frame {
+  height: 100%;
+}
+
+.scope-shell:fullscreen .scope-canvas {
+  min-height: 0;
+}
+
+.crt-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  z-index: 2;
+  pointer-events: none;
+  border-color: rgba(200, 210, 220, 0.2);
+  border-style: solid;
+  border-width: 0;
+}
+
+.crt-corner.tl {
+  top: 6px;
+  left: 6px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.crt-corner.tr {
+  top: 6px;
+  right: 6px;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+.crt-corner.bl {
+  bottom: 6px;
+  left: 6px;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+.crt-corner.br {
+  bottom: 6px;
+  right: 6px;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+body[data-theme='digital'] .crt-corner {
+  border-color: rgba(0, 255, 220, 0.35);
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.12;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55) 0px,
+    rgba(0, 0, 0, 0.55) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+body[data-theme='digital'] .scanlines {
+  opacity: 0.05;
+}
+
+@media (max-width: 640px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .segmented {
+    width: 100%;
+  }
+
+  .seg-btn {
+    flex: 1;
+  }
+
+  .field input[type='range'] {
+    width: 100%;
+  }
+
+  .brand-text h1 {
+    font-size: 1.05rem;
+  }
+}
