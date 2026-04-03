@@ -2,6 +2,8 @@
 
 **Black Mesa Audio Visualizer** — a small web app that listens to your microphone and draws a time-domain waveform like an oscilloscope. Dark, neo-retro UI with **Analog** (CRT-style glow and optional persistence) and **Digital** (crisp DSO-style) themes.
 
+**Repository:** https://github.com/Zenidd/bm-vis
+
 ## Run locally
 
 ```bash
@@ -20,7 +22,7 @@ npm run preview   # optional: serve production build
 
 ## GitHub (manual remote)
 
-If the repository was not created automatically, create an empty repo named `bm-vis` on GitHub, then:
+If you need to add the remote yourself:
 
 ```bash
 git remote add origin https://github.com/<you>/bm-vis.git
