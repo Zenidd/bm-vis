@@ -11,7 +11,15 @@ function appendLine(container: HTMLElement, text: string, kind: 'normal' | 'erro
     line.classList.add('terminal-line--error')
   } else if (text.startsWith('>')) {
     line.classList.add('terminal-line--cmd')
-  } else if (text.includes('ALERT') || text.includes('WARN') || text.includes('ANOMALY')) {
+  } else if (
+    text.includes('ALERT') ||
+    text.includes('WARN') ||
+    text.includes('ANOMALY') ||
+    text.includes('PANIC') ||
+    text.includes('SCRAM') ||
+    text.includes('INTRUSION') ||
+    text.includes('CONTAINMENT')
+  ) {
     line.classList.add('terminal-line--warn')
   } else if (text.includes('OK') || text.includes('CLEAR') || text.includes('nominal')) {
     line.classList.add('terminal-line--ok')
@@ -28,6 +36,7 @@ const BOOT_LINES = [
   'BM-VIS syslog 0.2.0 — telemetry online · session signing on',
   'kernel: audio pipe ready · sample rate auto · IRQ pinned',
   'radarctl: mock data DISABLED · sectors 1–9 · watchdog OK',
+  'site_ctl: research reactor annex · access logging ENABLED · all traffic simulated',
 ]
 
 /**

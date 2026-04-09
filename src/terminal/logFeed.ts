@@ -38,10 +38,10 @@ const ERROR_SUFFIXES = [
   ' · diag staged',
 ] as const
 
-/** One synthetic log line — radar / lab telemetry flavour. */
+/** Synthetic facility log: radar, reactor building, security, lab systems, servers. */
 export function randomLogLine(): string {
   const t = ts()
-  const n = rand(0, 47)
+  const n = rand(0, 59)
 
   const core = ((): string => {
     switch (n) {
@@ -139,6 +139,32 @@ export function randomLogLine(): string {
       return `[${t}] VAULT  access ${pick(['sealed', 'audit log', 'time lock'])}`
     case 46:
       return `[${t}] SIM  ${pick(['physics', 'weather', 'traffic'])}  tick ${rand(1, 999)} ms`
+    case 47:
+      return `[${t}] REACTOR  power ${randFloat(45, 102, 1)}%  thermal ${pick(['nominal', 'banking', 'flat'])}`
+    case 48:
+      return `[${t}] COOLANT  loop ${pick(['A', 'B', 'C'])}  flow ${randFloat(92, 101, 1)}%  ΔT ${rand(4, 12)}°C`
+    case 49:
+      return `[${t}] CONTAINMENT  pressure ${pick(['zone-1', 'zone-2', 'annulus'])}  kPa ${randFloat(98.5, 102.2, 2)}`
+    case 50:
+      return `[${t}] SCRAM  interlock ${pick(['ARM', 'SAFE', 'TEST'])}  rods ${pick(['parked', 'inserting', 'latched'])}`
+    case 51:
+      return `[${t}] BIOSHIELD  door ${rand(1, 12)}  ${pick(['closed', 'cycling', 'sealed'])}  dose rate nominal`
+    case 52:
+      return `[${t}] ACCESS  badge ${pick(['SCI-3', 'SEC-2', 'OPS-1', 'VIS'])}  gate ${rand(1, 8)}  granted`
+    case 53:
+      return `[${t}] MANTRAP  bay ${rand(1, 4)}  ${pick(['idle', 'occupied', 'purge cycle'])}`
+    case 54:
+      return `[${t}] SERVER  rack-${rand(1, 24)}-${String.fromCharCode(65 + rand(0, 3))}  CPU ${rand(12, 78)}%  temp ${rand(38, 58)}°C`
+    case 55:
+      return `[${t}] STORAGE  SAN vol ${pick(['/data', '/vault', '/logs'])}  ${rand(22, 94)}%  ${pick(['OK', 'tiering', 'scrub'])}`
+    case 56:
+      return `[${t}] UPS  string ${rand(1, 3)}  batt ${rand(88, 100)}%  ${pick(['online', 'float', 'self-test'])}`
+    case 57:
+      return `[${t}] FIRE  panel ${pick(['N', 'S', 'E', 'W'])}-${rand(1, 9)}  ${pick(['clear', 'trouble', 'test'])}`
+    case 58:
+      return `[${t}] INTRUSION  zone ${pick(['PERIM', 'LAB', 'SERVER', 'PARK'])}-${rand(10, 99)}  ${pick(['quiet', 'motion', 'verified'])}`
+    case 59:
+      return `[${t}] DOSIMETRY  badge poll batch ${rand(100, 999)}  outliers 0  sync OK`
     default:
       return `[${t}] HEARTBEAT  seq ${rand(100000, 999999)}  ${pick(['ok', 'ok', 'ok', 'jitter +1ms'])}`
     }
@@ -154,10 +180,10 @@ function randFloat(min: number, max: number, decimals: number): string {
   return (Math.random() * (max - min) + min).toFixed(decimals)
 }
 
-/** Synthetic error / fault line for occasional terminal spice. */
+/** Synthetic error / fault — facility systems only. */
 export function randomErrorLine(): string {
   const t = ts()
-  const n = rand(0, 19)
+  const n = rand(0, 22)
 
   const core = ((): string => {
     switch (n) {
@@ -199,6 +225,12 @@ export function randomErrorLine(): string {
       return `[${t}] OOM  alloc ${rand(1, 512)} MiB failed  heap ${rand(72, 99)}%`
     case 18:
       return `[${t}] ERROR  parity  lane ${rand(0, 7)}  ${pick(['corrected', 'uncorrectable'])}`
+    case 19:
+      return `[${t}] WARN  coolant flow ${pick(['A', 'B'])}  ${randFloat(78, 94, 1)}%  investigate`
+    case 20:
+      return `[${t}] ERROR  containment seal ${pick(['primary', 'secondary'])}  sensor drift  L2 notified`
+    case 21:
+      return `[${t}] FAIL  diesel start test  block ${rand(1, 3)}  maintenance window required`
     default:
       return `[${t}] ERROR  unknown fault  code ${rand(1000, 9999)}  escalate ${pick(['L1', 'L2', 'duty'])}`
     }
