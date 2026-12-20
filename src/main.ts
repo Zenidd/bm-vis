@@ -133,6 +133,8 @@ ui.highContrast.addEventListener('change', () => {
 
 // ---------- sizing ----------
 
+let sized = { w: 0, h: 0, dpr: 0 }
+
 function resize(): void {
   const dpr = window.devicePixelRatio || 1
   const rect = ui.canvas2d.parentElement!.getBoundingClientRect()
@@ -142,10 +144,26 @@ function resize(): void {
   ui.canvas2d.height = Math.floor(h * dpr)
   ctx2d!.setTransform(dpr, 0, 0, dpr, 0, 0)
   const size = { w, h, dpr }
+  sized = size
   Object.values(views).forEach((v) => v.resize(size))
 }
 
-new ResizeObserver(resize).observe(ui.workspace)
+/** Cheap per-frame guard: the canvas buffer must always match its container and the display's pixel ratio. */
+function ensureSized(): void {
+  const rect = ui.canvas2d.parentElement!.getBoundingClientRect()
+  const dpr = window.devicePixelRatio || 1
+  if (
+    Math.max(1, Math.floor(rect.width)) !== sized.w ||
+    Math.max(1, Math.floor(rect.height)) !== sized.h ||
+    dpr !== sized.dpr
+  ) {
+    resize()
+  }
+}
+
+const sizeObserver = new ResizeObserver(resize)
+sizeObserver.observe(ui.workspace)
+sizeObserver.observe(ui.canvas2d.parentElement!)
 
 // ---------- sources ----------
 
@@ -238,7 +256,10 @@ engine.on((e) => {
     ui.trackName.textContent = src?.kind === 'file' ? src.label : ''
     analysis.reset()
     Object.values(views).forEach((v) => v.reset())
-    if (src) log.add(`input ← ${src.kind}: ${src.label}`, 'ok')
+    if (src) {
+      log.add(`input ← ${src.kind}: ${src.label}`, 'ok')
+      log.add(`canvas ${sized.w}×${sized.h} @${sized.dpr}x`)
+    }
     else log.add('input closed')
   } else if (e.type === 'transport') {
     ui.play.textContent = e.playing ? '❚❚' : '▶'
@@ -355,6 +376,7 @@ function frameOnce(): void {
   const analyser = engine.analyser
   const frame = analyser ? analysis.read(analyser, t, settings.gain) : null
   const view = views[settings.mode]
+  ensureSized()
   try {
     view.render(frame, viewOptions(), t)
   } catch (e) {
