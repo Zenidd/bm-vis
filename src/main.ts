@@ -333,12 +333,34 @@ function updateReadouts(frame: AudioFrame | null, t: number): void {
 
 // ---------- main loop ----------
 
+let lastTickError = ''
+
 function tick(): void {
+  try {
+    frameOnce()
+  } catch (e) {
+    // Never let one bad frame kill the loop: report it once in the event log and carry on.
+    const msg = e instanceof Error ? `${e.name}: ${e.message}` : String(e)
+    if (msg !== lastTickError) {
+      lastTickError = msg
+      log.add(`render error — ${msg}`, 'error')
+      console.error(e)
+    }
+  }
+  requestAnimationFrame(tick)
+}
+
+function frameOnce(): void {
   const t = performance.now() / 1000
   const analyser = engine.analyser
   const frame = analyser ? analysis.read(analyser, t, settings.gain) : null
   const view = views[settings.mode]
-  view.render(frame, viewOptions(), t)
+  try {
+    view.render(frame, viewOptions(), t)
+  } catch (e) {
+    updateReadouts(frame, t) // keep telemetry alive even if a visualizer fails
+    throw e
+  }
   if (settings.mode === 'waterfall') {
     ui.freqAxis.replaceChildren(
       ...waterfall.axisLabels().map((l) => {
@@ -351,7 +373,6 @@ function tick(): void {
     )
   }
   updateReadouts(frame, t)
-  requestAnimationFrame(tick)
 }
 
 applyMode()
