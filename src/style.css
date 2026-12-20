@@ -618,8 +618,7 @@ body[data-theme='digital'] .crt-frame {
   min-height: 220px;
 }
 
-.scope-canvas--2d,
-.scope-canvas--3d {
+.crt-canvas-stack .scope-canvas {
   position: absolute;
   inset: 0;
   min-height: 0;
@@ -627,40 +626,29 @@ body[data-theme='digital'] .crt-frame {
 
 .scope-freq-axis {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 4px;
-  padding: 6px 10px 8px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  color: rgba(190, 170, 215, 0.55);
-  text-shadow: 0 0 8px rgba(0, 0, 0, 0.85);
   pointer-events: none;
 }
 
 .scope-freq-axis span {
-  flex: 0 0 auto;
+  position: absolute;
+  transform: translate(-50%, 4px);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.85);
 }
 
-.scope-freq-axis span:first-child {
-  text-align: left;
-}
-
-.scope-freq-axis span:last-child {
-  text-align: right;
+.is-hidden {
+  display: none !important;
 }
 
 .scope-canvas.is-hidden {
   visibility: hidden;
-  pointer-events: none;
-  opacity: 0;
 }
+
 
 .scope-shell:fullscreen .crt-frame {
   height: 100%;
@@ -785,4 +773,165 @@ body[data-theme='digital'] .scanlines {
   .app-root {
     padding-left: 8px;
   }
+}
+
+/* ——— Source / transport / telemetry (rework) ——— */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  font-size: 0.65rem;
+  color: var(--muted);
+}
+
+.transport__time {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.transport__seek {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--stamp-red);
+}
+
+.transport__name {
+  max-width: 28ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--faint);
+}
+
+.drop-hint,
+.idle-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-align: center;
+  pointer-events: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.idle-hint p {
+  margin: 0;
+}
+
+.idle-hint__sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--faint);
+}
+
+.idle-hint b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.drop-hint {
+  display: none;
+  background: rgba(4, 6, 3, 0.82);
+  border: 2px dashed var(--border-strong);
+  color: var(--text);
+}
+
+.drop-hint.is-active {
+  display: flex;
+}
+
+.readouts {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 8px 10px;
+  display: grid;
+  gap: 4px;
+  font-size: 0.68rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.readouts > div {
+  display: grid;
+  grid-template-columns: 4.2em 1fr;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.readouts dt {
+  color: var(--faint);
+  letter-spacing: 0.14em;
+}
+
+.readouts dd {
+  margin: 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.readouts__note {
+  color: var(--muted);
+}
+
+.meter {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin-top: 3px;
+  border-radius: 2px;
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+
+.meter__rms {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--trace-a);
+}
+
+.meter__peak {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--text);
+}
+
+.terminal-header--sub {
+  border-top: 0;
+  border-radius: 0;
+}
+
+.terminal-body {
+  min-height: 90px;
+}
+
+.key-hints {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 6px 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+
+.source-seg .seg-btn[aria-pressed=true] {
+  color: var(--text);
 }
